@@ -11,6 +11,7 @@
     "eval": "node --disable-warning=ExperimentalWarning --import tsx src/cli/eval.ts",
     "tenant:create": "node --disable-warning=ExperimentalWarning --import tsx src/cli/tenant.ts",
     "test": "node --disable-warning=ExperimentalWarning --import tsx --test test/*.test.ts",
+    "build:site": "python3 tools/build-site.py",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
