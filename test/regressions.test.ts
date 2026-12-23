@@ -32,3 +32,7 @@ const LEGIT = [
 
 for (const t of FRAUD) test(`fraud: ${t.slice(0, 60)}`, async () => assert.notEqual(await level(t), "no_signs"));
 for (const t of LEGIT) test(`legit: ${t.slice(0, 60)}`, async () => assert.equal(await level(t), "no_signs"));
+
+// One-time-code messages tell you to keep the code secret; that is not pressure.
+test("legit: one-time code notice", async () =>
+  assert.equal(await level("Код для входа: 583920. Не сообщайте его никому, даже сотрудникам банка"), "no_signs"));

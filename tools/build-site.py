@@ -128,7 +128,7 @@ risk:["Тобокелдик","Риск","Risk"],scheme:["Схемага окшо
 now:["Азыр жасаңыз","Сделайте сейчас","Do this now"],more:["Толук талдоо","Подробный разбор","Full breakdown"],
 m_sum:["Эмнеге","Почему","Why"],m_int:["Максаты эмне болушу мүмкүн","Что может быть целью","What they may be after"],m_mis:["Билдирүүдө эмне жетишпейт","Чего не хватает в сообщении","What the message leaves out"],m_ver:["Өзүңүз текшериңиз","Что проверить самостоятельно","Check for yourself"],m_url:["Ачпаңыз","Не открывайте","Do not open"],
 rnote:["Талдоо азырынча орус тилинде. Кыргызча котормосу даярдалууда.","","The analysis is in Russian for now."],
-nogua:["Белгилер табылган жок, бирок бул кепилдик эмес.","Признаков не найдено, но это не гарантия.","No signs found, but that is not a guarantee."],
+nogua:["тааныш схема табылган жок, бул коопсуз дегенди билдирбейт","знакомая схема не найдена, это не значит «безопасно»","no known scheme found, which does not mean safe"],
 fam_title:["Жакындарыңызды чогуу коргойбуз","Защищаем не только вас, но и близких","Protect your family, not just yourself"],
 fam_lead:["Апаңыз же чоң атаңыз шектүү билдирүүнү ботко жөнөтсө, сизге дароо кабар келет. Акча которулганга чейин чалып үлгүрөсүз.","Если мама или дедушка перешлёт боту опасное сообщение, вам сразу придёт сигнал. Вы успеете позвонить до того, как деньги уйдут.","If your mum or grandad forwards a dangerous message to the bot, you get an alert at once, in time to call before any money moves."],
 f1t:["Жакыныңызды чакырыңыз","Пригласите близкого","Invite a relative"],f1p:["Ботто /family буйругун басып, шилтемени жөнөтүңүз. Ал шилтемени ачып, Start басат.","В боте нажмите /family и отправьте ссылку. Близкий открывает её и нажимает Start.","Tap /family in the bot and send the link. Your relative opens it and taps Start."],
@@ -154,7 +154,8 @@ s = s[:i] + '''const LEV=[
 ''' + s[j:]
 
 # Kalkan never tells people a message is fine: only that no clear signs were found
-rep('b:["Кадимки билдирүүгө окшош","Похоже на обычное сообщение","Looks ordinary"]', 'b:["Ачык белгилер жок","Явных признаков нет","No clear signs"]')
+rep('b:["Кадимки билдирүүгө окшош","Похоже на обычное сообщение","Looks ordinary"]', 'b:["Ырастай албайм","Не могу подтвердить","Cannot confirm"]')
+rep('c:"#4FC38A",bg:"rgba(79,195,138,.14)"', 'c:"#9DB0C7",bg:"rgba(157,176,199,.14)"')
 
 # ---------------------------------------------------------------- analysis: the real engine
 i = s.index('function analyse(txt)')

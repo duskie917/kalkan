@@ -162,7 +162,7 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
     const s = store.stats(30);
     const schemes = s.topSchemes.map((x) => `• ${schemeName(x.schemeId) ?? x.schemeId}: ${x.count}`).join("\n") || "—";
     await ctx.reply(
-      `<b>Статистика за 30 дней</b>\nПользователей: ${s.users}\nПроверок: 🔴 ${s.checks.danger ?? 0} · 🟠 ${s.checks.suspicious ?? 0} · 🟢 ${s.checks.no_signs ?? 0}\nСемейных связей: ${s.familyLinks}\nЖалоб: ${s.reports}\nОтзывы: 👍 ${s.feedback.correct} · 👎 ${s.feedback.wrong}\n\n<b>Топ схем:</b>\n${escapeHtml(schemes)}`,
+      `<b>Статистика за 30 дней</b>\nПользователей: ${s.users}\nПроверок: 🔴 ${s.checks.danger ?? 0} · 🟠 ${s.checks.suspicious ?? 0} · ⚪ ${s.checks.no_signs ?? 0}\nСемейных связей: ${s.familyLinks}\nЖалоб: ${s.reports}\nОтзывы: 👍 ${s.feedback.correct} · 👎 ${s.feedback.wrong}\n\n<b>Топ схем:</b>\n${escapeHtml(schemes)}`,
       { parse_mode: "HTML" },
     );
   });

@@ -168,7 +168,7 @@ test("reasoning explains the manipulation chain", async () => {
   assert.ok(v.reasoning.reality);
   const calm = await engine.check({ text: "Привет, купи хлеба" });
   assert.equal(calm.reasoning.chain.length, 0);
-  assert.match(calm.reasoning.conclusion, /приемов манипуляции нет/);
+  assert.match(calm.reasoning.conclusion, /Проверьте сами/);
 });
 
 const FORUM =

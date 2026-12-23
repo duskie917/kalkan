@@ -10,7 +10,7 @@ export const escapeHtml = (s: string): string =>
 export const LEVEL_TITLE: Record<Verdict["level"], string> = {
   danger: "🔴 Очень похоже на мошенничество",
   suspicious: "🟠 Есть признаки мошенничества — будьте осторожны",
-  no_signs: "🟢 Явных признаков мошенничества не найдено",
+  no_signs: "⚪ Не могу подтвердить, что это безопасно",
 };
 
 export const SCORE_NOTE = "оценка по признакам, а не вероятность";

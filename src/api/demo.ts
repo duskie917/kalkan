@@ -57,7 +57,7 @@ footer{margin-top:32px;color:var(--muted);font-size:14px}
 </main>
 <script>
 const EXAMPLES=${JSON.stringify(EXAMPLES).replace(/</g, "\\u003c")};
-const TITLES={danger:"🔴 Очень похоже на мошенничество",suspicious:"🟠 Есть признаки мошенничества",no_signs:"🟢 Явных признаков не найдено"};
+const TITLES={danger:"🔴 Очень похоже на мошенничество",suspicious:"🟠 Есть признаки мошенничества",no_signs:"⚪ Не могу подтвердить, что это безопасно"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.querySelectorAll(".examples button").forEach(b=>b.onclick=()=>{$("#text").value=EXAMPLES[b.dataset.i];check();});
