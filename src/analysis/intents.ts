@@ -229,7 +229,7 @@ const RULES: IntentRule[] = [
   { scheme: "fake_nbkr_credit", score: 65, all: [["creditOffer"], ["fee", "prepay", "documents"]] },
   { scheme: "fake_fine", score: 60, all: [["debt"], ["payHere", "link", "card"], ["discountNow", "link"]] },
   { scheme: "fake_charity", score: 45, all: [["charity"], ["toCard"]], unless: ["report"] },
-  { scheme: "hacked_friend_loan", score: 50, all: [["mistake"], ["backTo"], ["moneySent"]], unless: ["receipt"] },
+  { scheme: "other", score: 50, all: [["mistake"], ["backTo"], ["moneySent"]], unless: ["receipt"] },
   { scheme: "opportunity_scam", score: 60, all: [["visaJob"], ["prepay", "documents"]] },
   { scheme: "account_takeover", score: 50, all: [["yourPhotos"], ["link"]] },
   { scheme: "account_takeover", score: 40, all: [["yourPhotos"]] },
