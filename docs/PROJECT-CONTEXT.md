@@ -46,7 +46,7 @@ Telegram-бот против мошенников для **всех жителе
 ## Ссылки
 
 - **Код:** github.com/duskie917/kalkan
-- **Сайт:** kalkan.vakuum.cc
+- **Сайт:** https://duskie917.github.io/kalkan/
 - **Бот:** t.me/kalkan_check_bot
 - **Презентация Stage 1 (6 слайдов):** https://claude.ai/artifact/QogRpC36gX2243J4zySbcv
 - **Полная презентация (16 слайдов, старая версия со студентами и SaaS):** https://claude.ai/artifact/XH1z71Bv9kaU6nUEyhmxQS
