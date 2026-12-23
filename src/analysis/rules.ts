@@ -1,3 +1,4 @@
+import { matchIntents } from "./intents.ts";
 import { GENERIC_PATTERNS, LEGIT_CHANNEL, SCHEMES, type Pattern } from "./schemes.ts";
 import { clamp, type SchemeMatch, type Signal } from "./types.ts";
 
@@ -46,7 +47,7 @@ const DIRECT_REQUEST = /(продиктуй|назов|сообщите мне|�
  */
 export function isAwareness(norm: string): boolean {
   if (!/мошенник/u.test(norm)) return false;
-  if (!/(никогда|никому) не (сообща|называ|переда|говор|переход|устанавлива)|будьте (бдительны|осторожны|внимательны)|предупрежда|остерегайтесь/u.test(norm)) return false;
+  if (!/(никогда|никому) не (сообща|называ|переда|говор|переход|устанавлива|открыва)|не (открывайте|переходите|верьте)|будьте (бдительны|осторожны|внимательны)|осторожно|предупрежда|остерегайтесь/u.test(norm)) return false;
   const withoutNegated = norm.replace(/(никогда |никому )?не [\p{L}]+/gu, " ");
   return !DIRECT_REQUEST.test(withoutNegated);
 }
@@ -70,6 +71,16 @@ export function analyzeRules(text: string): RulesResult {
     if (matched.length > 0 && (matched.length >= 2 || score >= 40)) {
       schemes.push({ id: scheme.id, score: clamp(score), matched });
     }
+  }
+  // The same schemes recognised by intent rather than by exact wording.
+  for (const found of matchIntents(norm)) {
+    const same = schemes.find((s) => s.id === found.id);
+    if (!same) {
+      schemes.push(found);
+      continue;
+    }
+    same.score = Math.max(same.score, found.score);
+    for (const m of found.matched) if (!same.matched.some((x) => x.label === m.label)) same.matched.push(m);
   }
   schemes.sort((a, b) => b.score - a.score);
   // "Code from SMS" is the tool, not the story: when a more specific scheme also
