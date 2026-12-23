@@ -76,6 +76,8 @@ function buildUserText(input: CheckInput, findings: string): string {
 
 export class ClaudeAnalyzer implements AiAnalyzer {
   private client: Anthropic;
+  /** Token totals, for measuring the price of a check. */
+  readonly usage = { calls: 0, input: 0, cacheWrite: 0, cacheRead: 0, output: 0 };
 
   constructor(
     private model = config.model,
@@ -98,13 +100,20 @@ export class ClaudeAnalyzer implements AiAnalyzer {
     const response = await this.client.beta.messages.create({
       model: this.model,
       max_tokens: 8000,
-      // If a safety classifier declines, the API retries on Anthropic's recommended fallback model.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      // If a safety classifier declines, the API retries on Anthropic's recommended fallback model
+      // (Haiku has no server-side fallback).
+      ...(this.model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const }),
       output_config: { effort: this.effort, format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
       system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content }],
     });
+
+    const u = response.usage;
+    this.usage.calls++;
+    this.usage.input += u.input_tokens;
+    this.usage.cacheWrite += u.cache_creation_input_tokens ?? 0;
+    this.usage.cacheRead += u.cache_read_input_tokens ?? 0;
+    this.usage.output += u.output_tokens;
 
     if (response.stop_reason === "refusal") throw new Error("AI declined to analyse this content");
     if (response.stop_reason === "max_tokens") throw new Error("AI response was cut off");
