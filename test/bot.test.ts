@@ -156,3 +156,23 @@ test("context buttons and replies re-evaluate the verdict and alert family", asy
   assert.equal(edits.length, before + 1);
   assert.match(String(edits.at(-1)!.payload.text), /перевели деньги/);
 });
+
+test("without AI the bot does not promise screenshots or say that text goes to Claude", async () => {
+  const { send, messagesTo } = setup();
+  await send(5, "Айпери", "/start");
+  await send(5, "Айпери", "/privacy");
+  const all = messagesTo(5).join("\n");
+  assert.doesNotMatch(all, /скриншот|Claude/);
+  assert.match(all, /ИИ сейчас выключен/);
+});
+
+test("the example button shows a danger verdict but never alerts relatives", async () => {
+  const { send, messagesTo, store } = setup();
+  await send(1, "Дочь", "/start");
+  const code = store.createInvite(1);
+  await send(2, "Мама", `/join ${code}`);
+  const before = messagesTo(1).length;
+  await send(2, "Мама", "🧪 Показать пример");
+  assert.match(messagesTo(2).join("\n"), /Очень похоже на мошенничество/);
+  assert.equal(messagesTo(1).length, before);
+});

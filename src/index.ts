@@ -19,6 +19,8 @@ console.log(`Safe Browsing: ${config.safeBrowsingKey ? "on" : "off"}, VirusTotal
 
 if (config.apiEnabled || config.demoEnabled) {
   const server = createApi({ engine, store, demo: config.demoEnabled });
+  // The bot does not need this port, so a busy one must not stop it.
+  server.on("error", (err) => console.warn(`[warn] HTTP API is off: ${err.message}`));
   server.listen(config.port, () => console.log(`HTTP API${config.demoEnabled ? " + demo page" : ""}: http://localhost:${config.port}`));
 }
 

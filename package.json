@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "launch": "node --disable-warning=ExperimentalWarning --import tsx src/cli/launch.ts",
     "start": "node --disable-warning=ExperimentalWarning --import tsx src/index.ts",
     "dev": "node --disable-warning=ExperimentalWarning --watch --import tsx src/index.ts",
     "check": "node --disable-warning=ExperimentalWarning --import tsx src/cli/check.ts",

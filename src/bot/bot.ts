@@ -11,7 +11,7 @@ import { mergeContext, parseContextNote } from "../analysis/context.ts";
 import type { CheckContext, CheckInput, DoneAction, Verdict } from "../analysis/types.ts";
 import { extractUrls, registrableDomain, toUrl } from "../analysis/urls.ts";
 import type { Store } from "../storage/db.ts";
-import { BUTTONS, T } from "./texts.ts";
+import { BUTTONS, EXAMPLE, T } from "./texts.ts";
 
 const MAX_DOWNLOAD = 20 * 1024 * 1024; // Bot API getFile limit
 const RATE_LIMIT = { max: 20, windowMs: 10 * 60_000 };
@@ -65,7 +65,7 @@ export interface BotDeps {
   download?: (filePath: string) => Promise<Uint8Array>;
 }
 
-const mainMenu = new Keyboard().text(BUTTONS.family).text(BUTTONS.help).resized().persistent();
+const mainMenu = new Keyboard().text(BUTTONS.family).text(BUTTONS.help).row().text(BUTTONS.example).resized().persistent();
 
 function displayName(user: User): string {
   return [user.first_name, user.last_name].filter(Boolean).join(" ") || user.username || `id${user.id}`;
@@ -128,15 +128,22 @@ export function createBot(token: string, deps: BotDeps, botInfo?: BotConfig<Cont
   bot.command("start", async (ctx) => {
     const payload = ctx.match.trim();
     if (payload.startsWith("fam_")) return joinFamily(ctx, payload.slice(4));
-    await ctx.reply(T.welcome(), { parse_mode: "HTML", reply_markup: mainMenu });
+    await ctx.reply(T.welcome(deps.aiEnabled), { parse_mode: "HTML", reply_markup: mainMenu });
   });
 
   bot.command("help", (ctx) => ctx.reply(T.help(), { parse_mode: "HTML", reply_markup: mainMenu }));
-  bot.command("privacy", (ctx) => ctx.reply(T.privacy(), { parse_mode: "HTML" }));
+  bot.command("privacy", (ctx) => ctx.reply(T.privacy(deps.aiEnabled), { parse_mode: "HTML" }));
   bot.command("family", (ctx) => showFamily(ctx));
   bot.command("join", (ctx) => (ctx.match.trim() ? joinFamily(ctx, ctx.match.trim()) : ctx.reply(T.familyBadCode)));
   bot.hears(BUTTONS.family, (ctx) => showFamily(ctx));
   bot.hears(BUTTONS.help, (ctx) => ctx.reply(T.help(), { parse_mode: "HTML" }));
+
+  // Not logged and never alerts relatives: nobody really received this message.
+  bot.hears(BUTTONS.example, async (ctx) => {
+    const verdict = await engine.check({ text: EXAMPLE });
+    await ctx.reply(`Представьте, что вам пришло такое:\n\n<blockquote>${escapeHtml(EXAMPLE)}</blockquote>\nВот мой ответ:`, { parse_mode: "HTML" });
+    await ctx.reply(formatVerdict(verdict), { parse_mode: "HTML", reply_markup: mainMenu });
+  });
 
   bot.command("report", async (ctx) => {
     const arg = ctx.match.trim();
